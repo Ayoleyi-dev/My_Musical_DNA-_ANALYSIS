@@ -1,5 +1,7 @@
 # Power BI build guide: `My_Musical_DNA.pbix`
 
+A static version of these six pages is already generated in Python (`python -m src.analytics.dashboard` → `dashboard/pages/`). This guide is for building the same pages as an interactive Power BI report.
+
 Step-by-step assembly of the dashboard from the pipeline output. The model and every measure are in [`powerbi_dax_measures.md`](powerbi_dax_measures.md). The `.pbix` file stays local (`*.pbix` is git-ignored because it embeds the row-level data); only screenshots are committed.
 
 ## 0. Prerequisites

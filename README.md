@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Records reconciled** | 34,992 Spotify + 26,576 YouTube rows, **0 unaccounted** |
-| **Automated checks** | 43 pipeline checks (reconciliation, keys, privacy) + 16 tests |
+| **Automated checks** | 43 pipeline checks (reconciliation, keys, privacy) + 46 tests |
 | **Biggest surprise** | not one Spotify→YouTube migration but **7 alternating platform eras** |
 | **Hidden footprint** | Juice WRLD: 95.9 h as lead artist **+ 39.3 h as a featured artist** = 135.2 h |
 | **Decision** | Soundcore Liberty 4 Pro: buy for the drivers, fit and battery; LDAC is not the bottleneck on YouTube Music |
@@ -77,7 +77,7 @@ notebooks/                   01 audit · 02 Spotify · 03 YouTube · 04 cross-pl
 data/public/                 committed aggregates + de-identified sample (see its README)
 reports/                     executive summary, findings, figures, key_findings.csv
 documentation/               data quality, dictionary, metrics, methodology, limitations
-dashboard/                   Power BI build guide + DAX measures
+dashboard/                   rendered dashboard pages, Power BI build guide + DAX measures
 tests/                       unit + end-to-end tests on synthetic data
 ```
 
@@ -88,6 +88,7 @@ tests/                       unit + end-to-end tests on synthetic data
 ```bash
 pip install -r requirements.txt
 jupyter lab notebooks/        # notebooks read only data/public/
+python -m src.analytics.dashboard   # re-render the six dashboard pages
 ```
 
 **Run the full pipeline on your own exports**
@@ -121,7 +122,17 @@ The pipeline itself needs only the Python standard library (3.10+). The alias an
 
 ## Dashboard
 
-The Power BI report is built from `data/processed/` following the [build guide](dashboard/powerbi_build_guide.md). Page screenshots go in [`dashboard/screenshots/`](dashboard/screenshots/).
+Six dashboard pages, rendered in Python from `data/public/` with `python -m src.analytics.dashboard` (output: [`dashboard/pages/`](dashboard/pages/)).
+
+![Overview](dashboard/pages/01_overview.png)
+
+| | |
+|---|---|
+| ![Taste evolution](dashboard/pages/02_taste_evolution.png) | ![Platform switching](dashboard/pages/03_platform_switching.png) |
+| ![Loved vs played](dashboard/pages/04_loved_vs_played.png) | ![When and where](dashboard/pages/05_when_and_where.png) |
+| ![Library](dashboard/pages/06_library.png) | |
+
+The same six pages can also be built as an interactive Power BI report from `data/processed/`. See the [build guide](dashboard/powerbi_build_guide.md) and [DAX measures](dashboard/powerbi_dax_measures.md).
 
 ## Privacy
 
