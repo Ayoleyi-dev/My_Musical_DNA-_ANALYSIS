@@ -75,3 +75,11 @@ def test_pipeline_runs_and_validates(tmp_path):
     assert q("SELECT COUNT(*) FROM mart_hour_weekday") == 168
     # The non-music YouTube title must never reach a public file.
     assert not any("Cooking show" in p.read_text(encoding="utf-8") for p in public.glob("*.csv"))
+
+    # Every documented analytical query must run against the schema.
+    sql = (run_pipeline.REPO_ROOT / "sql" / "analysis" / "02_analytical_queries.sql").read_text(encoding="utf-8")
+    statements = [s for s in sql.split(";")
+                  if any(line.strip() and not line.strip().startswith("--") for line in s.splitlines())]
+    assert len(statements) >= 10
+    for stmt in statements:
+        conn.execute(stmt).fetchall()

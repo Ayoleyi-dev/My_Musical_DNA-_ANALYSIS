@@ -11,7 +11,7 @@ import argparse
 import sys
 
 from src.analytics import audit_metrics, public_marts
-from src.config import resolve_paths
+from src.config import REPO_ROOT, resolve_paths
 from src.extract import spotify as sp_extract
 from src.extract import youtube as yt_extract
 from src.load import sqlite as db
