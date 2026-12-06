@@ -99,7 +99,7 @@ Spotify's `ts` is the end of a play, so a play's start is `ts − ms_played`. A 
 ## 7. Reproducing with your own data
 
 1. Request **Extended streaming history** from Spotify and a **YouTube and YouTube Music** Takeout from Google.
-2. Copy `.env.example` to `.env` and point `MDNA_SPOTIFY_DIR` / `MDNA_YOUTUBE_DIR` at the unzipped folders, or pass `--spotify-dir` / `--youtube-dir`.
+2. Unzip them into `data/raw/spotify/` and `data/raw/youtube/` (the defaults), or point `MDNA_SPOTIFY_DIR` / `MDNA_YOUTUBE_DIR` in `.env` at another location, or pass `--spotify-dir` / `--youtube-dir`.
 3. `python run_pipeline.py`, then run the notebooks.
 
 The curated alias and genre maps (`src/transform/normalize.py`) reflect this listener's artists; extend them for yours.

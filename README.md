@@ -93,11 +93,13 @@ jupyter lab notebooks/        # notebooks read only data/public/
 **Run the full pipeline on your own exports**
 
 1. Request **Extended streaming history** from Spotify (Account → Privacy) and a **YouTube and YouTube Music** export from Google Takeout.
-2. Configure paths:
-   ```bash
-   cp .env.example .env       # then edit MDNA_SPOTIFY_DIR and MDNA_YOUTUBE_DIR
+2. Unzip them into the project (both folders are git-ignored):
    ```
-   or pass them directly:
+   data/raw/spotify/    <- the Spotify export folder
+   data/raw/youtube/    <- the Takeout folder (contains "YouTube and YouTube Music")
+   ```
+   then run `python run_pipeline.py`. To keep the exports elsewhere, set `MDNA_SPOTIFY_DIR` / `MDNA_YOUTUBE_DIR`
+   in `.env` (see `.env.example`), or pass the folders directly:
    ```bash
    python run_pipeline.py --spotify-dir PATH/TO/spotify --youtube-dir PATH/TO/takeout
    ```

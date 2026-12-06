@@ -12,6 +12,10 @@ watch-history*
 Streaming_History*
 *.pbix
 
+# ---- Local-only folders ----
+# superseded prototype scripts (contain hardcoded personal paths)
+archive/
+
 # ---- Local config ----
 .env
 
