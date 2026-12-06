@@ -16,7 +16,8 @@ CREATE TABLE DimDate (
     month_wat         TEXT NOT NULL,          -- YYYY-MM
     month_number      INTEGER NOT NULL,
     day_of_week       TEXT NOT NULL,
-    is_weekend        INTEGER NOT NULL
+    is_weekend        INTEGER NOT NULL,
+    is_in_study_window INTEGER NOT NULL       -- 1 from 2021-01-01; 0 = anomaly/pre-study dates
 );
 
 CREATE TABLE DimTime (

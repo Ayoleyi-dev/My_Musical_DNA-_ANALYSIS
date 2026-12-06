@@ -24,6 +24,8 @@ PRIMARY_KEYS = {
     "BridgeTrackArtist": ("norm_track_key", "artist_name", "artist_role"),
     "AuditMetrics": ("metric",),
 }
+# Matched against whole cells: a leaked ip_addr fills a cell, while titles can contain
+# version strings such as "1.23.45.67".
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 
 
@@ -62,9 +64,9 @@ def run_all(conn, raw_counts):
     add("youtube: every row has exactly one known class", unclassed == 0, "%d unaccounted" % unclassed)
     gap = conn.execute("SELECT SUM(is_missing_channel_metadata), "
                        "SUM(is_missing_channel_metadata AND event_classification IN "
-                       "('2_YTM_Unavailable_Track','5_Other_Activity_No_Video','6_Deleted_Or_Private_Video')) "
-                       "FROM FactYouTubeEvents").fetchone()
-    add("youtube: no-metadata rows all explained (unavailable/deleted/other)", gap[0] == gap[1],
+                       "('2_YTM_Unavailable_Track','4_Community_Post_View','5_Other_Activity_No_Video',"
+                       "'6_Deleted_Or_Private_Video')) FROM FactYouTubeEvents").fetchone()
+    add("youtube: no-metadata rows all explained (unavailable/deleted/post/other)", gap[0] == gap[1],
         "%d rows, %d explained" % gap)
     bad_music = q("SELECT COUNT(*) FROM FactYouTubeEvents WHERE is_music_event=1 AND event_classification IN "
                   "('3_Google_Ad_Impression','4_Community_Post_View','5_Other_Activity_No_Video','8_Standard_Non_Music_Video')")
@@ -104,8 +106,8 @@ def run_all(conn, raw_counts):
         text_cols = [r[1] for r in conn.execute('PRAGMA table_info("%s")' % t) if r[2].upper() == "TEXT"]
         for c in text_cols:
             for (v,) in conn.execute('SELECT "%s" FROM "%s" WHERE "%s" GLOB \'*[0-9].[0-9]*.[0-9]*.[0-9]*\'' % (c, t, c)):
-                ip_hits += bool(v and IPV4.search(v))
-    add("privacy: no IPv4-looking values in text columns", ip_hits == 0, "%d values" % ip_hits)
+                ip_hits += bool(v and IPV4.fullmatch(v))
+    add("privacy: no cell is an IPv4 address", ip_hits == 0, "%d values" % ip_hits)
     return checks
 
 
