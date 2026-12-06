@@ -1,0 +1,18 @@
+question,metric,value,description
+RQ1,taste_top10_play_share,0.3060953685472134,Share of Spotify qualified plays going to the top 10 artists
+RQ1,emo_trap_share_2023,0.06756756756756757,"Emo-trap share of mapped Spotify plays, 2023"
+RQ1,emo_trap_share_2026,0.2510602205258694,"Emo-trap share of mapped Spotify plays, 2026"
+RQ2,platform_eras_since_2023_07,7,Distinct alternating platform eras since Jul 2023
+RQ2,spotify_hours_per_month_h1_2026,43.673333333333325,Before the 2026 switch
+RQ2,spotify_hours_per_month_h2_2026,6.286,After the 2026 switch
+RQ3,juice_wrld_total_hours,135.1555561111111,Lead + featured Spotify hours
+RQ3,juice_wrld_featured_hours,39.29914555555556,Hours as a featured artist
+RQ3,top_affinity_artists,"Trippie Redd, 41, Polo G",Highest composite affinity score (≥ 100 lead plays)
+RQ4,android_share_of_spotify_hours,0.8183777409549757,Phone vs desktop
+RQ4,late_night_share_of_hours,0.18952932804716885,21:00–03:59 WAT
+RQ4,hours_in_sessions_1h_plus,0.6127274575581987,Share of listening hours in sessions of 1 h or more
+RQ4,sessions_under_3h,0.9886609071274298,Share of sessions finishing within 3 h
+RQ4,offline_share_of_plays,0.1078605370126524,Spotify plays flagged offline
+RQ5,library_played_share,0.9843,Saved songs observed in playback on either platform
+RQ5,library_never_observed,12,Saved songs never seen in playback
+RQ5,library_played_both,435,Saved songs played on both platforms
