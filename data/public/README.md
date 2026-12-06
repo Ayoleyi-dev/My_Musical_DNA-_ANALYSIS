@@ -19,6 +19,8 @@ the same query exists as a view in `musical_dna.db`. All times are WAT (UTC+1).
 | `mart_hour_weekday.csv` | weekday × hour (168 cells) | RQ4 – when listening happens |
 | `mart_device_context.csv` | year × Spotify device | RQ4 – device split, offline and shuffle share |
 | `mart_genre_by_year.csv` | year × platform × genre | RQ1 – genre mix (rule-based labels) |
+| `mart_spotify_sessions.csv` | session-length bucket × device (session break = gap > 30 min) | RQ4 – session lengths for the battery decision |
+| `mart_artist_quarterly.csv` | quarter × platform × lead artist (≥ 3 plays/events) | RQ1, RQ2 – who travelled across platform switches |
 | `mart_library_engagement.csv` | saved-library primary artist, plus an `(all saved songs)` row | RQ5 – saved vs actually played |
 | `mart_youtube_event_classes.csv` | YouTube event class | Data quality – every watch-history row in exactly one class |
 | `audit_metrics.csv` | one headline metric per row | Single source for every number quoted in the docs |

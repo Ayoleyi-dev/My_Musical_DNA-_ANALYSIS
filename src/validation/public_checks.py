@@ -89,6 +89,10 @@ def run_all(conn, public_dir, files):
         col_sum(f, "spotify_qualified_plays") == m["sp_qualified_plays"],
         "%d vs %d" % (col_sum(f, "spotify_qualified_plays"), m["sp_qualified_plays"]))
 
+    f = "mart_spotify_sessions.csv"
+    add("mart reconciles: session plays cover every Spotify music play",
+        col_sum(f, "plays") == m["sp_music_rows"], "%d vs %d" % (col_sum(f, "plays"), m["sp_music_rows"]))
+
     f = "mart_library_engagement.csv"
     cols, rows = tables[f]
     overall = [r for r in rows if r[0] == "(all saved songs)"]

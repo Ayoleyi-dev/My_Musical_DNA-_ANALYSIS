@@ -5,6 +5,7 @@ WITH days(day_of_week, weekday_number) AS (
 ),
 sp AS (
     SELECT day_of_week, hour_wat,
+           COUNT(*)                    AS spotify_plays_all,
            SUM(is_qualified_play_30s)  AS spotify_qualified_plays,
            SUM(ms_played) / 3600000.0  AS spotify_hours,
            AVG(is_explicit_skip)       AS spotify_skip_rate,
@@ -20,6 +21,7 @@ yt AS (
     GROUP BY day_of_week, hour_wat
 )
 SELECT d.day_of_week, d.weekday_number, t.hour_wat, t.time_of_day_bucket,
+       COALESCE(sp.spotify_plays_all, 0)         AS spotify_plays_all,
        COALESCE(sp.spotify_qualified_plays, 0)   AS spotify_qualified_plays,
        ROUND(COALESCE(sp.spotify_hours, 0), 2)   AS spotify_hours,
        ROUND(sp.spotify_skip_rate, 4)            AS spotify_skip_rate,
