@@ -68,3 +68,10 @@ def test_pipeline_runs_and_validates(tmp_path):
     assert q("SELECT SUM(is_music_event) FROM FactYouTubeEvents") == 2
     assert q("SELECT is_in_study_window FROM DimDate WHERE date_key='2020-10-04'") == 0
     assert (out / "data" / "processed" / "AuditMetrics.csv").exists()
+
+    public = out / "data" / "public"
+    assert (public / "mart_monthly_trend.csv").exists()
+    assert (public / "sample_spotify_streams.csv").exists()
+    assert q("SELECT COUNT(*) FROM mart_hour_weekday") == 168
+    # The non-music YouTube title must never reach a public file.
+    assert not any("Cooking show" in p.read_text(encoding="utf-8") for p in public.glob("*.csv"))

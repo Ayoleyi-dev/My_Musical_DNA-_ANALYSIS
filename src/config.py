@@ -13,6 +13,7 @@ WAT = timezone(timedelta(hours=1))  # West Africa Time, UTC+1, no DST
 
 SCHEMA_SQL = REPO_ROOT / "sql" / "schema" / "01_create_star_schema.sql"
 TRANSFORM_SQL_DIR = REPO_ROOT / "sql" / "transformations"
+MARTS_SQL_DIR = REPO_ROOT / "sql" / "marts"
 
 ENV_SPOTIFY = "MDNA_SPOTIFY_DIR"
 ENV_YOUTUBE = "MDNA_YOUTUBE_DIR"
@@ -47,6 +48,10 @@ class Paths:
     @property
     def processed_dir(self) -> Path:
         return self.output_dir / "data" / "processed"
+
+    @property
+    def public_dir(self) -> Path:
+        return self.output_dir / "data" / "public"
 
     @property
     def db_path(self) -> Path:

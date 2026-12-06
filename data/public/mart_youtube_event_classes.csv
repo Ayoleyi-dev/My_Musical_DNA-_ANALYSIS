@@ -1,0 +1,9 @@
+event_classification,events,music_events,missing_metadata_events,share_of_rows
+1_YTM_Stream,13711,13711,0,0.5159
+2_YTM_Unavailable_Track,145,145,145,0.0055
+3_Google_Ad_Impression,1226,0,0,0.0461
+4_Community_Post_View,4149,0,2,0.1561
+5_Other_Activity_No_Video,36,0,32,0.0014
+6_Deleted_Or_Private_Video,586,0,586,0.022
+7_Standard_Music_Video,124,124,0,0.0047
+8_Standard_Non_Music_Video,6599,0,0,0.2483

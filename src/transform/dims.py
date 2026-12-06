@@ -37,3 +37,24 @@ def bridge_track_artist(dim_track_rows):
                 rows.append({"bridge_id": len(rows) + 1, "norm_track_key": nk,
                              "artist_name": fa, "artist_role": "Featured"})
     return rows
+
+
+def bridge_play_artist(conn):
+    """Play-grain artist credits for valid Spotify music rows and YouTube music events."""
+    rows = []
+    sources = (
+        ("Spotify", "SELECT stream_id, canonical_artist, featured_artists FROM FactSpotifyStreams "
+                    "WHERE is_podcast = 0 AND is_timestamp_anomaly = 0 ORDER BY stream_id"),
+        ("YouTube", "SELECT event_id, canonical_artist, featured_artists FROM FactYouTubeEvents "
+                    "WHERE is_music_event = 1 ORDER BY event_id"),
+    )
+    for platform, sql in sources:
+        for play_id, primary, feat_str in conn.execute(sql):
+            if primary:
+                rows.append({"platform": platform, "play_id": play_id,
+                             "artist_name": primary, "artist_role": "Primary"})
+            for fa in dict.fromkeys(x.strip() for x in (feat_str or "").split(";") if x.strip()):
+                if fa != primary:
+                    rows.append({"platform": platform, "play_id": play_id,
+                                 "artist_name": fa, "artist_role": "Featured"})
+    return rows

@@ -90,6 +90,17 @@ CREATE TABLE BridgeTrackArtist (
     artist_role       TEXT NOT NULL            -- Primary | Featured
 );
 
+-- Play-grain artist credits: one Primary row per music play/event plus one Featured row
+-- per artist parsed from "(feat. ...)"/"(with ...)". Covers valid Spotify music rows
+-- (not podcast, not timestamp anomaly) and YouTube rows with is_music_event = 1.
+CREATE TABLE BridgePlayArtist (
+    platform          TEXT NOT NULL,           -- Spotify | YouTube
+    play_id           INTEGER NOT NULL,        -- stream_id or event_id
+    artist_name       TEXT NOT NULL,
+    artist_role       TEXT NOT NULL,           -- Primary | Featured
+    PRIMARY KEY (platform, play_id, artist_name)
+);
+
 -- ---------- Facts ----------
 
 CREATE TABLE FactSpotifyStreams (
@@ -174,3 +185,11 @@ CREATE TABLE AuditMetrics (
     text_value  TEXT,
     note        TEXT
 );
+
+-- ---------- Indexes (used by marts and Power BI relationships) ----------
+CREATE INDEX ix_sp_norm   ON FactSpotifyStreams (norm_track_key);
+CREATE INDEX ix_sp_date   ON FactSpotifyStreams (date_key);
+CREATE INDEX ix_yt_norm   ON FactYouTubeEvents (norm_track_key);
+CREATE INDEX ix_yt_vid    ON FactYouTubeEvents (video_id);
+CREATE INDEX ix_yt_date   ON FactYouTubeEvents (date_key);
+CREATE INDEX ix_bpa_artist ON BridgePlayArtist (artist_name);

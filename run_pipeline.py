@@ -3,22 +3,24 @@
     python run_pipeline.py                                   # paths from .env or data/raw/
     python run_pipeline.py --spotify-dir PATH --youtube-dir PATH
 
-Writes data/processed/musical_dna.db plus one CSV per table, then runs validation.
+Writes data/processed/musical_dna.db plus one CSV per table (local only), the public-safe
+aggregates in data/public/, then runs validation.
 Exit code is 1 if any validation check fails.
 """
 import argparse
 import sys
 
-from src.analytics import audit_metrics
+from src.analytics import audit_metrics, public_marts
 from src.config import resolve_paths
 from src.extract import spotify as sp_extract
 from src.extract import youtube as yt_extract
 from src.load import sqlite as db
 from src.report import format_report
-from src.transform.dims import PLATFORMS, bridge_track_artist, dim_time
+from src.transform.dims import PLATFORMS, bridge_play_artist, bridge_track_artist, dim_time
 from src.transform.spotify import build_fact_spotify
 from src.transform.youtube import build_fact_youtube
 from src.validation import checks as validation
+from src.validation import public_checks
 
 
 def parse_args(argv=None):
@@ -56,12 +58,16 @@ def main(argv=None):
     db.run_transformations(conn)
     tracks = conn.execute("SELECT norm_track_key, canonical_artist, featured_artists FROM DimTrack ORDER BY rowid")
     db.insert_rows(conn, "BridgeTrackArtist", bridge_track_artist(tracks.fetchall()))
+    db.insert_rows(conn, "BridgePlayArtist", bridge_play_artist(conn))
 
     metrics = audit_metrics.compute(conn)
     audit_metrics.write(conn, metrics)
     conn.commit()
+    public_marts.create_views(conn)
+    conn.commit()
     for table in db.all_tables(conn):
         db.export_csv(conn, table, paths.processed_dir)
+    public_files = public_marts.export(conn, paths.public_dir)
 
     # Validate
     results = validation.run_all(conn, {
@@ -70,9 +76,11 @@ def main(argv=None):
         "library_rows": len(library),
         "playlist_csv_rows": sum(a["csv_rows"] for a in playlist_audit),
     })
+    results += public_checks.run_all(conn, paths.public_dir, public_files)
     print(format_report(metrics, conn))
     print(validation.format_report(results))
     print("\n[database] %s" % paths.db_path.relative_to(paths.output_dir))
+    print("[public]   %s (%d files)" % (paths.public_dir.relative_to(paths.output_dir), len(public_files)))
     conn.close()
     return 0 if all(c.ok for c in results) else 1
 
