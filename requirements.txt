@@ -1,0 +1,8 @@
+# Pipeline (run_pipeline.py) uses only the Python standard library (3.10+).
+python-dotenv>=1.0     # optional: reads .env
+pytest>=8.0            # tests
+# Notebooks & charts (next step)
+pandas>=2.2
+matplotlib>=3.8
+seaborn>=0.13
+jupyter>=1.0
