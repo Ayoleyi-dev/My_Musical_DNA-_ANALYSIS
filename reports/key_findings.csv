@@ -13,6 +13,7 @@ RQ4,late_night_share_of_hours,0.18952932804716885,21:00–03:59 WAT
 RQ4,hours_in_sessions_1h_plus,0.6127274575581987,Share of listening hours in sessions of 1 h or more
 RQ4,sessions_under_3h,0.9886609071274298,Share of sessions finishing within 3 h
 RQ4,offline_share_of_plays,0.1078605370126524,Spotify plays flagged offline
+RQ4,rap_trap_drill_share_of_mapped_plays,0.850365952832746,"Rap, trap and drill share of genre-mapped Spotify plays"
 RQ5,library_played_share,0.9843,Saved songs observed in playback on either platform
 RQ5,library_never_observed,12,Saved songs never seen in playback
 RQ5,library_played_both,435,Saved songs played on both platforms

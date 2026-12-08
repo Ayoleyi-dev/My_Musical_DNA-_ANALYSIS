@@ -11,10 +11,10 @@
 | | |
 |---|---|
 | **Records reconciled** | 34,992 Spotify + 26,576 YouTube rows, **0 unaccounted** |
-| **Automated checks** | 43 pipeline checks (reconciliation, keys, privacy) + 46 tests |
+| **Automated checks** | 43 pipeline checks (reconciliation, keys, privacy) + 52 tests |
 | **Biggest surprise** | not one Spotify→YouTube migration but **7 alternating platform eras** |
 | **Hidden footprint** | Juice WRLD: 95.9 h as lead artist **+ 39.3 h as a featured artist** = 135.2 h |
-| **Decision** | Soundcore Liberty 4 Pro: buy for the drivers, fit and battery; LDAC is not the bottleneck on YouTube Music |
+| **Decision** | Soundcore Liberty 4 Pro, picked from a nine-entry shortlist with the Liberty 5 as runner-up: the data favours its coaxial drivers (85% of mapped plays are rap, trap or drill); 9,427 next-button skips show controls on the earbuds matter (both skip with a pinch; swipe volume is a Liberty 4 Pro extra); LDAC is not the bottleneck on YouTube Music |
 
 ## Research questions and answers
 
@@ -88,7 +88,7 @@ tests/                       unit + end-to-end tests on synthetic data
 ```bash
 pip install -r requirements.txt
 jupyter lab notebooks/        # notebooks read only data/public/
-python -m src.analytics.dashboard   # re-render the six dashboard pages
+python -m src.analytics.dashboard   # re-render the seven dashboard pages
 ```
 
 **Run the full pipeline on your own exports**
@@ -122,7 +122,7 @@ The pipeline itself needs only the Python standard library (3.10+). The alias an
 
 ## Dashboard
 
-Six dashboard pages, rendered in Python from `data/public/` with `python -m src.analytics.dashboard` (output: [`dashboard/pages/`](dashboard/pages/)).
+Seven dashboard pages, rendered in Python from `data/public/` with `python -m src.analytics.dashboard` (output: [`dashboard/pages/`](dashboard/pages/)).
 
 ![Overview](dashboard/pages/01_overview.png)
 
@@ -130,9 +130,9 @@ Six dashboard pages, rendered in Python from `data/public/` with `python -m src.
 |---|---|
 | ![Taste evolution](dashboard/pages/02_taste_evolution.png) | ![Platform switching](dashboard/pages/03_platform_switching.png) |
 | ![Loved vs played](dashboard/pages/04_loved_vs_played.png) | ![When and where](dashboard/pages/05_when_and_where.png) |
-| ![Library](dashboard/pages/06_library.png) | |
+| ![Library](dashboard/pages/06_library.png) | ![Earbud verdict](dashboard/pages/07_earbud_verdict.png) |
 
-The same six pages can also be built as an interactive Power BI report from `data/processed/`. See the [build guide](dashboard/powerbi_build_guide.md) and [DAX measures](dashboard/powerbi_dax_measures.md).
+The same seven pages can also be built as an interactive Power BI report from `data/processed/`. See the [build guide](dashboard/powerbi_build_guide.md) and [DAX measures](dashboard/powerbi_dax_measures.md).
 
 ## Privacy
 

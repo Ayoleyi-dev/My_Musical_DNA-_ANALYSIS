@@ -2,7 +2,7 @@
 
 **Scope:** 61,568 personal streaming records: 34,992 Spotify playback records (Apr 2023 – Oct 2026) and 26,576 YouTube / YouTube Music history entries (Jan 2021 – Nov 2026), plus a 765-song saved library. All raw rows were reconciled with zero unaccounted records. YouTube music history is effectively empty before 2023 (2 music events in 2021–2022), so the analysis covers 2023–2026.
 
-**Decision supported:** whether to buy the Soundcore Liberty 4 Pro (coaxial dual drivers, LDAC up to 990 kbps).
+**Decision supported:** which earbuds to buy. The Soundcore Liberty 4 Pro (coaxial dual drivers, LDAC up to 990 kbps) was picked from a nine-entry shortlist from the Nigerian market, with the Liberty 5 as runner-up.
 
 ## Five findings
 
@@ -19,6 +19,8 @@
 ## Recommendation
 
 **Buy, with the right expectations.** The profile matches the Liberty 4 Pro's strengths: Android phone (so LDAC is usable), long daytime sessions, and bass-heavy genres. However, YouTube Music, the current platform, streams at most 256 kbps AAC, so the 990 kbps LDAC link is not the quality bottleneck. The purchase is justified by the drivers, fit, per-charge battery (aim to cover a 3-hour session with ANC on) and noise cancelling. Getting full value from LDAC would require a lossless source. On the Windows desktop (18% of hours) the earbuds fall back to AAC/SBC, so multipoint support matters more than the codec there.
+
+**Why not the Liberty 5 (₦95k–106k)?** The data favours the Liberty 4 Pro on the driver signal: 85% of genre-mapped Spotify plays are rap, trap or drill, which suits its coaxial dual driver over the Liberty 5's single driver. Meanwhile, 9,427 plays (27.0%) ended with the next button, showing that controls on the earbuds matter, though both models can skip with a pinch and swipe volume is an extra on the Liberty 4 Pro rather than something the skip data proves. Both pass the 3-hour battery test. The Liberty 5 wins one signal: it runs LDAC and multipoint together, while the Liberty 4 Pro makes you choose. On YouTube Music that choice costs little, so multipoint mode is the practical default. The premium is ₦37k–48k. Under a ₦100k cap, the Redmi Buds 6 Pro would be the closest substitute. Prices and specs are retail listings and manufacturer claims, not measurements.
 
 ## How it was built
 

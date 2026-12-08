@@ -137,6 +137,43 @@ The most-played artists sit in *heavy rotation*. A deep catalogue played on shuf
 
 **Verdict:** a good fit, bought for the drivers, fit, battery and ANC rather than for LDAC alone, unless a lossless source is added.
 
+### The comparison: Liberty 4 Pro vs Liberty 5 and the shortlist
+
+![Earbud verdict](../dashboard/pages/07_earbud_verdict.png)
+
+Nine models were priced in the Nigerian market before the purchase (Dec 2026; full table in [`earbud_shortlist.csv`](earbud_shortlist.csv)):
+
+| Model | Price | Drivers | Role |
+|---|---|---|---|
+| Soundcore Liberty 4 Pro | ₦143k | Coaxial dual: 10.5 mm + 4.6 mm | **Final pick** |
+| Soundcore Liberty 5 | ₦95k–106k | Single 9.2 mm | Runner-up |
+| Xiaomi Redmi Buds 6 Pro | ₦90k | Coaxial triple | Best under ₦100k |
+| CMF Buds Pro 2 | ₦64k–89k | Dual: 11 mm + 6 mm micro-planar | Shortlist |
+| Soundcore Liberty 4 NC | ₦70k–98k | Single 11 mm | Shortlist |
+| Soundcore P40i | ₦100k | Single 11 mm | Shortlist |
+| OnePlus Nord Buds 4 Pro | ₦90k | Single 12 mm | Shortlist |
+| Nothing Ear (a) | ₦160k–198k | – | Shortlist |
+| Oraimo SpaceBuds N / 2 | ₦27k / ₦53k | – | Budget baseline |
+
+**Telemetry-to-hardware decision matrix (Liberty 4 Pro vs Liberty 5)**
+
+| Signal | Evidence from the data | Hardware difference | Favours |
+|---|---|---|---|
+| Taste | 85% of genre-mapped Spotify plays are rap, trap or drill; 1,034 phonk / slowed-funk plays; 939 tracks in Juice WRLD / leak playlists | Coaxial dual driver vs single driver | Liberty 4 Pro |
+| Queue control | 9,427 plays ended with the next button (27.0% of plays); 37.8% on shuffle | Both pinch to skip; 4 Pro adds swipe volume | Tie on skipping; swipe volume is a Liberty 4 Pro extra |
+| Source device | 83.2% of Spotify plays on Android; 61 of 1,852 sessions switched device | Liberty 5 runs LDAC + multipoint together; Liberty 4 Pro makes you choose | Liberty 5 |
+| Platform | YouTube Music since Jul 2026 (256 kbps AAC at most) | LDAC has little to carry, so choosing multipoint costs little | Neutral |
+| Sessions | 99% of sessions end within 3 h | Liberty 5: 8 h with ANC on; Liberty 4 Pro: 4 h from a 5-minute charge | Both pass |
+| Context | 19% of hours late night; 10.8% offline | Both ANC 3.0; barometric sensor on the 4 Pro (on paper) | Slight edge: Liberty 4 Pro |
+
+Third-party frequency-response measurements noted during research (SoundGuys) showed the Liberty 5 with a dip around 200 Hz, a peak around 5–8 kHz and a roll-off towards 20 Hz. On a catalogue built on 808 sub-bass under forward vocals, those are the regions that matter.
+
+**Head-to-head verdict: Liberty 4 Pro**, at a ₦37k–48k premium. The data favours it on the driver signal (taste) and it is level on battery; the 9,427 next-button skips show that controls on the earbuds matter, though both models can skip with a pinch and swipe volume is an extra on the Liberty 4 Pro rather than something the skip data proves. The Liberty 5's one advantage, LDAC and multipoint at the same time, is worth little while the source is YouTube Music, so the 4 Pro runs in multipoint mode by default and switches to LDAC for a lossless source. If the budget had been capped at ₦100k, the Redmi Buds 6 Pro would be the closest acoustic substitute. If multipoint mattered most, the Liberty 5 would win.
+
+*Post-purchase setup (a preference, not a finding):* a custom 8-band Soundcore EQ (100 Hz +2.0, 200 Hz +1.0, 400 Hz +1.0, 800 Hz +1.5, 1.6 kHz +2.0, 3.2 kHz +0.5, 6.4 kHz −1.5, 12.8 kHz +2.0 dB), and with LDAC on, Android Developer options set to 48 kHz / 24-bit at 990 kbps, or adaptive mode on the move.
+
+*Method guardrail:* genre comes from artist and track metadata, prices are retail listings, and driver behaviour comes from manufacturer specs and third-party reviews. Nothing in this project measured audio.
+
 ---
 
 ## RQ5. Saved library vs actual playback

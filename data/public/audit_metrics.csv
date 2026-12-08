@@ -9,6 +9,7 @@ jw_feat_qualified,892.0,,
 jw_lead_hours,95.85641055555556,,
 jw_lead_qualified,2027.0,,
 jw_share_of_music_hours,0.13739718143204038,,all-play hours / all-play hours (like for like)
+leak_playlist_distinct_tracks,939.0,,distinct videos across playlists flagged as Juice WRLD / leak playlists
 lib_never_observed,12.0,,
 lib_played_both,435.0,,
 lib_played_either,753.0,,
@@ -31,6 +32,8 @@ sp_distinct_artists_qualified,1295.0,,
 sp_distinct_tracks_qualified,2797.0,,
 sp_explicit_skip_rate,0.45334058510333775,,
 sp_first_month,,2023-04,
+sp_fwdbtn_plays,9427.0,,plays ended by the forward/next button (manual skip from the queue)
+sp_fwdbtn_share,0.2698517203870155,,share of plays whose end reason is fwdbtn
 sp_hours_all,983.6850705555555,,
 sp_hours_qualified,961.2171269444444,,
 sp_last_month,,2026-10,

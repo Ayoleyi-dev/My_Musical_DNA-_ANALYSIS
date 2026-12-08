@@ -1,4 +1,4 @@
-"""Static dashboard: six 16:9 pages rendered with matplotlib from data/public/ only.
+"""Static dashboard: seven 16:9 pages rendered with matplotlib from data/public/ only.
 
     python -m src.analytics.dashboard            # writes dashboard/pages/*.png
     python -m src.analytics.dashboard --out DIR
@@ -30,7 +30,7 @@ OUT_DIR = REPO_ROOT / "dashboard" / "pages"
 UNMAPPED = "Melodic Rap / General Rotation"
 PHONK = "Phonk / Slowed Brazilian Funk"
 PAGE_W, PAGE_H = 16, 9
-N_PAGES = 6
+N_PAGES = 7
 TILE_BG = "#f5f6f8"
 
 
@@ -471,8 +471,76 @@ def page_library(d):
     return fig
 
 
+def page_verdict(d):
+    """The earbud decision: listening signals vs the Liberty 4 Pro / Liberty 5 trade-offs."""
+    M = d["M"]
+    ss = d["mart_spotify_sessions"]
+    hw = d["mart_hour_weekday"]
+    sl = pd.read_csv(REPO_ROOT / "reports" / "earbud_shortlist.csv").set_index("model")
+    gm = d["mart_genre_by_year"].query("platform == 'Spotify' and genre_category != @UNMAPPED")
+    rap = gm.loc[gm.genre_category.str.contains("Rap|Trap|Drill"), "activity_count"].sum() / gm.activity_count.sum()
+    b = ss.groupby("bucket_order").sessions.sum()
+    under3 = b[b.index <= 5].sum() / b.sum()
+    mixed = int(ss.loc[ss.device_category == "Mixed", "sessions"].sum())
+    late = hw.loc[(hw.hour_wat >= 21) | (hw.hour_wat <= 3), "spotify_hours"].sum() / hw.spotify_hours.sum()
+    l4p, l5 = sl.loc["Soundcore Liberty 4 Pro"], sl.loc["Soundcore Liberty 5"]
+    prem = ((l4p.price_ngn_low - l5.price_ngn_high) / 1000, (l4p.price_ngn_low - l5.price_ngn_low) / 1000)
+
+    fig = new_page(7, "Earbud verdict", "Listening telemetry vs marketing specs: why the Liberty 4 Pro beat the Liberty 5")
+    kpi_row(fig, [
+        (f"{rap:.0%}", "rap, trap or drill", "of genre-mapped Spotify plays", viz.SPOTIFY),
+        (f"{int(M['sp_fwdbtn_plays']):,}", "next-button skips", f"{M['sp_fwdbtn_share']:.1%} of Spotify plays", None),
+        (f"{M['sp_android_share']:.1%}", "Spotify plays on Android", f"{1 - M['sp_android_share']:.1%} on Windows", None),
+        (f"{under3:.0%}", "of sessions end within 3 h", "battery target: 3 h with ANC on", None),
+        (f"₦{prem[0]:,.0f}k–{prem[1]:,.0f}k", "Liberty 4 Pro premium", "over the Liberty 5", viz.THIRD),
+    ])
+    gs = fig.add_gridspec(2, 3, left=0.03, right=0.97, top=0.66, bottom=0.07, hspace=0.32, wspace=0.12,
+                          height_ratios=[0.8, 1])
+    matrix = pd.DataFrame([
+        ("Taste", f"{rap:.0%} rap/trap/drill; {int(M['leak_playlist_distinct_tracks'])} leak-playlist tracks",
+         "Coaxial dual driver vs single driver", "Liberty 4 Pro"),
+        ("Queue control", f"{int(M['sp_fwdbtn_plays']):,} next-button skips; {M['sp_shuffle_share']:.1%} shuffle",
+         "Both pinch to skip; 4 Pro adds swipe volume", "Tie on skips; swipe extra"),
+        ("Source device", f"{M['sp_android_share']:.1%} Android; {mixed} sessions switched device",
+         "LDAC or multipoint vs both together", "Liberty 5"),
+        ("Platform", "YouTube Music since Jul 2026 (≤ 256 kbps AAC)",
+         "LDAC has little to carry: multipoint mode costs little", "Neutral"),
+        ("Sessions", f"{under3:.0%} end within 3 h", "5 min = 4 h fast charge vs 8 h ANC on", "Both pass"),
+        ("Context", f"{late:.0%} late night; {M['sp_offline_share']:.1%} offline", "Both ANC 3.0; barometric sensor on 4 Pro",
+         "Slight edge: 4 Pro"),
+    ], columns=["Signal", "Evidence from the data", "Liberty 4 Pro vs Liberty 5", "Favours"])
+    table(fig.add_subplot(gs[0, :]), matrix, {}, "Telemetry-to-hardware decision matrix",
+          "Each listening signal, and the hardware difference it bears on", col_x=[0, 0.12, 0.47, 0.82], fontsize=9.5)
+
+    specs = pd.DataFrame([
+        ("Price", f"₦{l4p.price_ngn_low / 1000:,.0f}k", f"₦{l5.price_ngn_low / 1000:,.0f}k–{l5.price_ngn_high / 1000:,.0f}k"),
+        ("Drivers", "10.5 mm + 4.6 mm coaxial", "9.2 mm single"),
+        ("LDAC + multipoint", l4p.ldac_with_multipoint, l5.ldac_with_multipoint),
+        ("Controls", l4p.controls, l5.controls),
+        ("Battery", l4p.battery, l5.battery),
+        ("Rating", l4p.ip_rating, l5.ip_rating),
+    ], columns=["", "Liberty 4 Pro (pick)", "Liberty 5 (runner-up)"])
+    table(fig.add_subplot(gs[1, :2]), specs, {}, "Head-to-head", "Manufacturer specs and Nigerian retail prices, Dec 2026",
+          col_x=[0, 0.22, 0.6], fontsize=9.5)
+
+    ax = fig.add_subplot(gs[1, 2])
+    ax.set_axis_off()
+    panel(ax, "Verdict: Liberty 4 Pro")
+    ax.text(0, 0.95,
+            "Data favours its drivers for bass-heavy taste.\n"
+            "Skips show controls matter; both pinch to skip\n"
+            "and swipe volume is an extra. Level on battery.\n\n"
+            "The Liberty 5 runs LDAC and multipoint together.\nOn YouTube Music's 256 kbps AAC, LDAC adds\n"
+            "little, so run the 4 Pro in multipoint mode and\nswitch to LDAC for a lossless source.\n\n"
+            "Under ₦100k: Redmi Buds 6 Pro (coaxial, LDAC).\n"
+            "Genre comes from metadata, acoustics from specs\nand reviews. No audio was measured.",
+            fontsize=9.5, color=viz.TEXT, va="top", transform=ax.transAxes, linespacing=1.45)
+    return fig
+
+
 PAGES = [("01_overview", page_overview), ("02_taste_evolution", page_taste), ("03_platform_switching", page_switching),
-         ("04_loved_vs_played", page_loved), ("05_when_and_where", page_when), ("06_library", page_library)]
+         ("04_loved_vs_played", page_loved), ("05_when_and_where", page_when), ("06_library", page_library),
+         ("07_earbud_verdict", page_verdict)]
 
 
 def build(out_dir=OUT_DIR, dpi=150):
@@ -492,7 +560,7 @@ def build(out_dir=OUT_DIR, dpi=150):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Render the six dashboard pages from data/public/.")
+    ap = argparse.ArgumentParser(description="Render the seven dashboard pages from data/public/.")
     ap.add_argument("--out", default=str(OUT_DIR), help="output folder (default: dashboard/pages)")
     args = ap.parse_args(argv)
     for p in build(args.out):

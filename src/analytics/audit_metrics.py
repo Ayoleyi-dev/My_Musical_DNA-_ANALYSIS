@@ -38,6 +38,10 @@ def compute(conn):
                      ("sp_offline_share", "offline_flag")):
         put(key, q("SELECT AVG(%s) FROM FactSpotifyStreams WHERE %s" % (col, VALID)))
     put("sp_android_share", q("SELECT AVG(device_category='Android Mobile') FROM FactSpotifyStreams WHERE " + VALID))
+    put("sp_fwdbtn_plays", q("SELECT SUM(reason_end='fwdbtn') FROM FactSpotifyStreams WHERE " + VALID),
+        "plays ended by the forward/next button (manual skip from the queue)")
+    put("sp_fwdbtn_share", q("SELECT AVG(reason_end='fwdbtn') FROM FactSpotifyStreams WHERE " + VALID),
+        "share of plays whose end reason is fwdbtn")
     put("sp_first_month", q("SELECT MIN(month_wat) FROM FactSpotifyStreams WHERE is_timestamp_anomaly=0"))
     put("sp_last_month", q("SELECT MAX(month_wat) FROM FactSpotifyStreams WHERE is_timestamp_anomaly=0"))
     put("sp_distinct_artists_qualified", q("SELECT COUNT(DISTINCT canonical_artist) FROM FactSpotifyStreams WHERE is_qualified_play_30s=1"))
@@ -105,6 +109,10 @@ def compute(conn):
     put("playlist_blank_video_id", pl[1] or 0)
     put("playlist_duplicate_video_id", pl[2] or 0)
     put("playlist_count", pl[3] or 0)
+    put("leak_playlist_distinct_tracks",
+        q("SELECT COUNT(DISTINCT b.video_id) FROM BridgePlaylistTrack b "
+          "JOIN DimPlaylist p USING (playlist_name) WHERE p.is_leak_playlist=1"),
+        "distinct videos across playlists flagged as Juice WRLD / leak playlists")
 
     # ---- Saved library vs actual playback ----
     col = lambda sql: set(r[0] for r in conn.execute(sql))

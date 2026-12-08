@@ -94,7 +94,7 @@ Spotify's `ts` is the end of a play, so a play's start is `ts − ms_played`. A 
 - **Privacy:** no PII columns anywhere; no IP, e-mail or local-path values and no non-music YouTube title in `data/public/`; samples are music-only with timestamps blanked.
 - **Mart reconciliation:** monthly, hour × weekday, session, library and class marts add back up to `AuditMetrics`.
 
-`pytest` adds 46 tests: classifier rules (including a regression test for the "Viewed" mistake), normalisation helpers, privacy patterns, an end-to-end run on a synthetic export that also executes every query in `sql/analysis/`, a dashboard render, and a docs-sync check that every quoted headline number matches the pipeline output.
+`pytest` adds 52 tests: classifier rules (including a regression test for the "Viewed" mistake), normalisation helpers, privacy patterns, an end-to-end run on a synthetic export that also executes every query in `sql/analysis/`, a dashboard render, and a docs-sync check that every quoted headline number matches the pipeline output.
 
 ## 7. Reproducing with your own data
 

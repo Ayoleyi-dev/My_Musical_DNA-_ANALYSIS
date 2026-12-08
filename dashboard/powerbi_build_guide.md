@@ -1,6 +1,6 @@
 # Power BI build guide: `My_Musical_DNA.pbix`
 
-A static version of these six pages is already generated in Python (`python -m src.analytics.dashboard` → `dashboard/pages/`). This guide is for building the same pages as an interactive Power BI report.
+A static version of these seven pages is already generated in Python (`python -m src.analytics.dashboard` → `dashboard/pages/`). This guide is for building the same pages as an interactive Power BI report.
 
 Step-by-step assembly of the dashboard from the pipeline output. The model and every measure are in [`powerbi_dax_measures.md`](powerbi_dax_measures.md). The `.pbix` file stays local (`*.pbix` is git-ignored because it embeds the row-level data); only screenshots are committed.
 
@@ -34,6 +34,7 @@ Use a 16:9 canvas, white background, one title per page, and slicers in a single
 | 4 | **Loved vs played** | Scatter: x = Spotify Lead Qualified Plays (log axis), y = Spotify Lead Skip Rate, details = `DimArtist[canonical_artist]`, filtered to artists with ≥ 100 plays, with average lines. Stacked bar: Spotify Lead Hours + Spotify Featured Hours by artist | RQ3 |
 | 5 | **When & where** | Matrix heatmap: rows `Calendar[Weekday]`, columns `DimTime[hour_wat]`, value Spotify Hours with background-colour conditional formatting (white → `#0e3d7e`). Stacked column of Spotify Hours by year × `device_category`. Cards: offline share, shuffle share | RQ4 |
 | 6 | **Library** | Cards: Saved Songs, Played Either, Played on Spotify, Played on YouTube. Table of `DimSavedLibrary[primary_artist_canonical]` with the library measures | RQ5 |
+| 7 | **Earbud verdict** | Cards: Android share of plays (`sp_android_share`), next-button skips (`sp_fwdbtn_plays`), sessions under 3 h. Table visual from `reports/earbud_shortlist.csv` (load it as a separate, unrelated table). Text box with the decision matrix and verdict from notebook 05 §3.3 | the purchase |
 
 Tips:
 - Never put a Spotify measure and a YouTube measure on one count axis. Use the indices (page 3), or two visuals side by side.
@@ -50,6 +51,7 @@ dashboard/screenshots/03_platform_switching.png
 dashboard/screenshots/04_loved_vs_played.png
 dashboard/screenshots/05_when_and_where.png
 dashboard/screenshots/06_library.png
+dashboard/screenshots/07_earbud_verdict.png
 ```
 
 **Before committing**, check every screenshot for a visible file path, a Windows username, or non-music YouTube titles in tooltips or tables. Crop or hide them. Then add the images to the README's Dashboard section.

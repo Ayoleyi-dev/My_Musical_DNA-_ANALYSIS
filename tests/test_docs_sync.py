@@ -62,6 +62,13 @@ CASES = [
     (f0("hours_in_sessions_1h_plus"), [README, EXEC, FIND]),
     (f0("sessions_under_3h"), [EXEC, FIND]),
     (str(int(float(FINDINGS["platform_eras_since_2023_07"]))) + " ", [README, EXEC, FIND]),
+    # Earbud comparison (RQ4 decision matrix)
+    (n("sp_fwdbtn_plays"), [README, EXEC, FIND]),
+    (p1("sp_fwdbtn_share"), [EXEC, FIND]),
+    (p1("sp_android_share"), [FIND]),
+    (p1("sp_shuffle_share"), [FIND]),
+    (n("leak_playlist_distinct_tracks") + " tracks", [FIND]),
+    (f0("rap_trap_drill_share_of_mapped_plays"), [README, EXEC, FIND]),
 ]
 
 
